@@ -49,6 +49,5 @@ void afficherStatistiques(YearStats tab[], int annee) {
 
     printf("blessesLegers: %d\n", tab[i].severite.blessesLegers);
 
-    printf("inconnus : %d\n", tab[i].severite.inconnus);
+    printf("inconnus: %d\n", tab[i].severite.inconnus);
 }
-        
