@@ -31,3 +31,21 @@ void ajouterSeverite(StatsSeverite *stats, int severite) {
         stats->inconnus++;
     }
 }
+
+void afficherStatistiques(YearStats tab[], int annee) {
+      if (annee < 2005 || annee > 2024) {
+        printf("Erreur : Pas de données pour cette année.\n");
+        return;
+    }
+
+ printf("\n===== STATISTIQUES %d =====\n", annee);
+    printf("Nombre d'accidents : %d\n", tab[i].nbAccidents);
+
+    printf("indemnes : %d\n", tab;[i].severite.indemnes);
+
+    printf("Morts : %d\n", tab[i].severite.morts);
+
+    printf("blessesGrave: %d\n", tab[i].severite.blessesGrave);
+
+    printf("blessesLegers: %d\n" tab[i].
+        
