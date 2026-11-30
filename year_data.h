@@ -12,3 +12,6 @@ typedef struct {
     int nbAccidents;
     StatsSeverite severite;
 } YearStats;
+
+void compterAccident(YearStats *stats, char accidentsVus[],
+                     int identifiant, int taille);
