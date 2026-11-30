@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "year_data.h"
 
 void initialiserTableau(YearStats tab[]) {
@@ -50,4 +51,17 @@ void afficherStatistiques(YearStats tab[], int annee) {
     printf("blessesLegers: %d\n", tab[i].severite.blessesLegers);
 
     printf("inconnus: %d\n", tab[i].severite.inconnus);
+}
+
+void compterAccident(YearStats *stats,char accidentsVus[],int identifiant, int taille)
+if (identifiant < 0 || identifiant >= taille) {
+    printf("Erreur : identifiant invalide.\n");
+    exit(1);
+}
+ if (accidentsVus[identifiant] == 0) {
+
+        stats->nbAccidents++;
+
+        accidentsVus[identifiant] = 1;
+    }
 }
