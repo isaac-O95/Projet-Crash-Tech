@@ -53,7 +53,7 @@ void afficherStatistiques(YearStats tab[], int annee) {
     printf("inconnus: %d\n", tab[i].severite.inconnus);
 }
 
-void compterAccident(YearStats *stats,char accidentsVus[],int identifiant, int taille)
+void compterAccident(YearStats *stats,char accidentsVus[],int identifiant, int taille){
 if (identifiant < 0 || identifiant >= taille) {
     printf("Erreur : identifiant invalide.\n");
     exit(1);
