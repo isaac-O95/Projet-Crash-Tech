@@ -65,3 +65,118 @@ if (identifiant < 0 || identifiant >= taille) {
         accidentsVus[identifiant] = 1;
     }
 }
+
+void lireFichier(YearStats tab[], char *nomFichier) {
+
+    FILE *fichier;
+    char entete[256];
+
+    int annee, identifiant, vehicule, place, usager;
+    int severite, genre, naissance, trajet;
+    int indice, i, passage, lecture;
+
+    int taille[20] = {0};
+    char *accidentsVus[20];
+
+    fichier = fopen(nomFichier, "r");
+
+    if (fichier == NULL) {
+        printf("Erreur : ouverture impossible.\n");
+        exit(1);
+    }
+
+    for (passage = 1; passage <= 2; passage++) {
+
+        if (fgets(entete, 256, fichier) == NULL) {
+            printf("Erreur : entete illisible.\n");
+            exit(1);
+        }
+
+        while ((lecture = fscanf(fichier,
+                "%d;%d;%d;%d;%d;%d;%d;%d;%d",
+                &annee, &identifiant, &vehicule,
+                &place, &usager, &severite,
+                &genre, &naissance, &trajet)) != EOF) {
+            
+            if (lecture != 9 || annee < 2005 ||
+                annee > 2024 || identifiant < 0 ||
+                identifiant > 99999999) {
+                printf("Erreur : donnees invalides.\n");
+                exit(1);
+            }
+
+            indice = annee - 2005;
+
+            if (passage == 1) {
+
+                if (identifiant >= taille[indice]) {
+                    taille[indice] = identifiant + 1;
+                }
+            }
+
+            else {
+
+                ajouterSeverite(&tab[indice].severite,
+                                severite);
+
+                compterAccident(&tab[indice],
+                                accidentsVus[indice],
+                                identifiant,
+                                taille[indice]);
+            }
+        }
+
+        if (passage == 1) {
+
+            for (i = 0; i < 20; i++) {
+
+                if (taille[i] == 0) {
+                    taille[i] = 1;
+                }
+
+                accidentsVus[i] = calloc(taille[i],
+                                         sizeof(char));
+
+                if (accidentsVus[i] == NULL) {
+                    printf("Erreur : allocation impossible.\n");
+                    exit(1);
+                }
+            }
+
+            rewind(fichier);
+        }
+    }
+
+    for (i = 0; i < 20; i++) {
+        free(accidentsVus[i]);
+    }
+
+    fclose(fichier);
+}
+
+void afficherMenu(YearStats tab[]) {
+    int annee = -1;
+
+    while (annee != 0) {
+
+        printf("\n===== YEAR DATA =====\n");
+        printf("Choisir une annee entre 2005 et 2024.\n");
+        printf("0 pour quitter.\n");
+        printf("Votre choix : ");
+
+        if (scanf("%d", &annee) != 1) {
+            printf("Erreur : saisie invalide.\n");
+            exit(1);
+        }
+
+        if (annee == 0) {
+            printf("Fin du programme.\n");
+        }
+        else if (annee >= 2005 && annee <= 2024) {
+            afficherStatistiques(tab, annee);
+        }
+        else {
+            printf("Erreur : annee invalide.\n");
+        }
+    }
+}
