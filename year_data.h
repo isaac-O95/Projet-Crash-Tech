@@ -13,5 +13,15 @@ typedef struct {
     StatsSeverite severite;
 } YearStats;
 
+void initialiserTableau(YearStats tab[]);
+
+void ajouterSeverite(StatsSeverite *stats, int severite);
+
+void afficherStatistiques(YearStats tab[], int annee);
+
 void compterAccident(YearStats *stats, char accidentsVus[],
                      int identifiant, int taille);
+
+void lireFichier(YearStats tab[], char *nomFichier);
+
+void afficherMenu(YearStats tab[]);
