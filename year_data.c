@@ -38,15 +38,15 @@ void afficherStatistiques(YearStats tab[], int annee) {
         printf("Erreur : Pas de données pour cette année.\n");
         return;
     }
-
+int i;
  printf("\n===== STATISTIQUES %d =====\n", annee);
     printf("Nombre d'accidents : %d\n", tab[i].nbAccidents);
 
-    printf("indemnes : %d\n", tab;[i].severite.indemnes);
+    printf("indemnes : %d\n", tab[i].severite.indemnes);
 
     printf("Morts : %d\n", tab[i].severite.morts);
 
-    printf("blessesGraves: %d\n", tab[i].severite.blessesGrave);
+    printf("blessesGraves: %d\n", tab[i].severite.blessesGraves);
 
     printf("blessesLegers: %d\n", tab[i].severite.blessesLegers);
 
