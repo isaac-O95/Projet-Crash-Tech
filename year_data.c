@@ -38,7 +38,7 @@ void afficherStatistiques(YearStats tab[], int annee) {
         printf("Erreur : Pas de données pour cette année.\n");
         return;
     }
-int i;
+int i = annee - 2005;
  printf("\n===== STATISTIQUES %d =====\n", annee);
     printf("Nombre d'accidents : %d\n", tab[i].nbAccidents);
 
