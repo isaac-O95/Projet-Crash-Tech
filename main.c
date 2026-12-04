@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "year_data.h"
+#include "age_data.h"
 
 int main(int argc, char *argv[]) {
     if (argc != 3) {
@@ -18,6 +19,9 @@ int main(int argc, char *argv[]) {
         lireFichier(tab, argv[2]);
 
         afficherMenu(tab);
+    }
+    else if (strcmp(argv[1], "AGE_DATA") == 0) {
+        modeAgeData(argv[2]);
     }
     else {
         printf("Erreur : mode inconnu.\n");
