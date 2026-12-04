@@ -8,10 +8,7 @@
 char *nomsTypes[NB_TYPES] = {"non renseigne", "conducteurs", "passagers", "pietons"};
 char *nomsGenres[NB_GENRES] = {"non releve", "hommes", "femmes"};
 
-/* cherche le maillon d'un age, et le cree s'il n'existe pas encore
-   la liste est triee de l'age le plus grand au plus petit :
-   comme ca on affiche la pyramide dans le bon sens (les jeunes en bas) */
-MaillonAge *trouverOuAjouterAge(MaillonAge **tete, uint8_t age) {
+MaillonAge *trouverOuAjouterAge(MaillonAge **tete, int age) {
     MaillonAge *precedent = NULL;
     MaillonAge *courant = *tete;
     MaillonAge *nouveau;
@@ -25,7 +22,6 @@ MaillonAge *trouverOuAjouterAge(MaillonAge **tete, uint8_t age) {
         return courant;
     }
 
-    /* calloc met tous les compteurs a 0 */
     nouveau = calloc(1, sizeof(MaillonAge));
     if (nouveau == NULL) {
         printf("Erreur : allocation impossible.\n");
@@ -44,9 +40,7 @@ MaillonAge *trouverOuAjouterAge(MaillonAge **tete, uint8_t age) {
     return nouveau;
 }
 
-/* lit tout le fichier et construit la liste des ages
-   nbIgnorees recupere le nombre de victimes dont on ne peut pas calculer l'age */
-MaillonAge *lireFichierAge(char *nomFichier, uint32_t *nbIgnorees) {
+MaillonAge *lireFichierAge(char *nomFichier, int *nbIgnorees) {
     FILE *fichier;
     char entete[256];
     MaillonAge *tete = NULL;
@@ -65,7 +59,6 @@ MaillonAge *lireFichierAge(char *nomFichier, uint32_t *nbIgnorees) {
         exit(1);
     }
 
-    /* la premiere ligne contient le nom des colonnes, on la saute */
     if (fgets(entete, 256, fichier) == NULL) {
         printf("Erreur : le fichier est vide.\n");
         exit(1);
@@ -84,13 +77,10 @@ MaillonAge *lireFichierAge(char *nomFichier, uint32_t *nbIgnorees) {
 
         age = annee - naissance;
 
-        /* annee de naissance absente (0000 dans le fichier) ou impossible :
-           on ne peut pas placer la victime dans la pyramide */
         if (age < 0 || age > AGE_MAX) {
             (*nbIgnorees)++;
         }
         else {
-            /* les valeurs qui ne sont pas dans l'enonce vont dans la case 0 */
             if (usager < 1 || usager > 3) {
                 usager = 0;
             }
@@ -113,10 +103,8 @@ MaillonAge *lireFichierAge(char *nomFichier, uint32_t *nbIgnorees) {
     return tete;
 }
 
-/* nombre de victimes d'un maillon qui correspondent au type et au genre demandes
-   (TOUS pour ne pas filtrer) */
-uint32_t compterVictimes(MaillonAge *maillon, int type, int genre) {
-    uint32_t total = 0;
+int compterVictimes(MaillonAge *maillon, int type, int genre) {
+    int total = 0;
     int t, g;
 
     for (t = 0; t < NB_TYPES; t++) {
@@ -144,12 +132,10 @@ void afficherEspaces(int nombre) {
     }
 }
 
-/* pour chaque age : pourcentage de conducteurs, passagers et pietons
-   les pourcentages sont calcules sur toutes les victimes du filtre */
 void afficherParType(MaillonAge *tete, int filtreGenre) {
     MaillonAge *courant;
-    uint32_t total = 0;
-    uint32_t nbNonRenseigne = 0;
+    int total = 0;
+    int nbNonRenseigne = 0;
     double pourcentage, pourcentageMax = 0;
     int t;
 
@@ -165,7 +151,6 @@ void afficherParType(MaillonAge *tete, int filtreGenre) {
         return;
     }
 
-    /* on cherche le plus grand pourcentage pour que la plus grande barre fasse LARGEUR_BARRE */
     courant = tete;
     while (courant != NULL) {
         pourcentage = 100.0 * compterVictimes(courant, TOUS, filtreGenre) / total;
@@ -184,7 +169,6 @@ void afficherParType(MaillonAge *tete, int filtreGenre) {
 
     courant = tete;
     while (courant != NULL) {
-        /* on n'affiche pas les ages ou il n'y a personne avec ce filtre */
         if (compterVictimes(courant, TOUS, filtreGenre) == 0) {
             courant = courant->suivant;
             continue;
@@ -210,17 +194,16 @@ void afficherParType(MaillonAge *tete, int filtreGenre) {
         courant = courant->suivant;
     }
 
-    printf("\nTotal : %u victimes\n", total);
+    printf("\nTotal : %d victimes\n", total);
     if (nbNonRenseigne > 0) {
-        printf("Type d'usager non renseigne : %u victimes (compte dans le total)\n", nbNonRenseigne);
+        printf("Type d'usager non renseigne : %d victimes (compte dans le total)\n", nbNonRenseigne);
     }
 }
 
-/* vraie pyramide : les hommes a gauche, les femmes a droite */
 void afficherParGenre(MaillonAge *tete, int filtreType) {
     MaillonAge *courant;
-    uint32_t total = 0;
-    uint32_t nbNonReleve = 0;
+    int total = 0;
+    int nbNonReleve = 0;
     double pourcentageHommes, pourcentageFemmes, pourcentageMax = 0;
     int barreHommes, barreFemmes;
 
@@ -270,7 +253,6 @@ void afficherParGenre(MaillonAge *tete, int filtreType) {
         barreHommes = (int)(pourcentageHommes * LARGEUR_BARRE / pourcentageMax);
         barreFemmes = (int)(pourcentageFemmes * LARGEUR_BARRE / pourcentageMax);
 
-        /* cote gauche : la barre est collee au milieu */
         printf("%6.2f %% ", pourcentageHommes);
         afficherEspaces(LARGEUR_BARRE - barreHommes);
         afficherBarre(barreHommes);
@@ -284,13 +266,12 @@ void afficherParGenre(MaillonAge *tete, int filtreType) {
         courant = courant->suivant;
     }
 
-    printf("\nTotal : %u victimes\n", total);
+    printf("\nTotal : %d victimes\n", total);
     if (nbNonReleve > 0) {
-        printf("Genre non releve : %u victimes (compte dans le total)\n", nbNonReleve);
+        printf("Genre non releve : %d victimes (compte dans le total)\n", nbNonReleve);
     }
 }
 
-/* lit un nombre entre min et max, et redemande tant que la saisie n'est pas bonne */
 int lireChoix(int min, int max) {
     int choix, lecture, c;
 
@@ -300,7 +281,7 @@ int lireChoix(int min, int max) {
             printf("\nErreur : fin de la saisie.\n");
             exit(1);
         }
-        /* on vide ce qui reste dans la saisie (par exemple des lettres) */
+
         c = getchar();
         while (c != '\n' && c != EOF) {
             c = getchar();
@@ -364,16 +345,15 @@ void libererListeAge(MaillonAge *tete) {
     }
 }
 
-/* fonction appelee par le main pour le mode AGE_DATA */
 void modeAgeData(char *nomFichier) {
     MaillonAge *tete;
-    uint32_t nbIgnorees;
+    int nbIgnorees;
 
     printf("Lecture du fichier en cours...\n");
     tete = lireFichierAge(nomFichier, &nbIgnorees);
 
     if (nbIgnorees > 0) {
-        printf("%u victimes ignorees (annee de naissance absente ou incoherente).\n", nbIgnorees);
+        printf("%d victimes ignorees (annee de naissance absente ou incoherente).\n", nbIgnorees);
     }
 
     menuAge(tete);
