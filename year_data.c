@@ -180,3 +180,4 @@ void afficherMenu(YearStats tab[]) {
         }
     }
 }
+
