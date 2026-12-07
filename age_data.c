@@ -3,7 +3,7 @@
 #include "age_data.h"
 
 #define AGE_MAX 120
-#define LARGEUR_BARRE 30
+#define LARGEUR_BARRE 15
 
 char *nomsTypes[NB_TYPES] = {"non renseigne", "conducteurs", "passagers", "pietons"};
 char *nomsGenres[NB_GENRES] = {"non releve", "hommes", "femmes"};
