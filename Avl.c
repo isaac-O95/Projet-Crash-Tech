@@ -103,9 +103,69 @@ pArbre doubleRotationDroite(pArbre a) {
     return rotationDroite(a);
 }
 
-pArbre equilibrerAVL(pArbre a );
-    if (a==NULL){
-   return a;
+pArbre equilibrerAVL(pArbre a) {
+
+    if (a == NULL) {
+        return a;
     }
-if (a->equilibre >= 2){
-   if ( a->fd-> equilibre >= 0){
+
+    if (a->equilibre >= 2) {
+
+        if (a->fd->equilibre >= 0) {
+            return rotationGauche(a);
+        }
+        else {
+            return doubleRotationGauche(a);
+        }
+    }
+
+    else if (a->equilibre <= -2) {
+
+        if (a->fg->equilibre <= 0) {
+            return rotationDroite(a);
+        }
+        else {
+            return doubleRotationDroite(a);
+        }
+    }
+
+    return a;
+}
+pArbre insertionAVL(pArbre a, Element e, int *h) {
+
+    if (a == NULL) {
+        *h = 1;
+        return creerArbre(e);
+    }
+
+    else if (e.cle < a->elmt.cle) {
+        a->fg = insertionAVL(a->fg, e, h);
+        *h = -*h;
+    }
+
+    else if (e.cle > a->elmt.cle) {
+        a->fd = insertionAVL(a->fd, e, h);
+    }
+
+    else {
+        *h = 0;
+        return a;
+    }
+
+    if (*h != 0) {
+
+        a->equilibre = a->equilibre + *h;
+
+        a = equilibrerAVL(a);
+
+        if (a->equilibre == 0) {
+            *h = 0;
+        }
+        else {
+            *h = 1;
+        }
+    }
+
+    return a;
+}
+
