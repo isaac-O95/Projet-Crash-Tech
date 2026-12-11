@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "AVL.h"
+#include "avl.h"
 
 pArbrecreerArbre(Element e) {
 
