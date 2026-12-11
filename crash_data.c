@@ -24,3 +24,21 @@ Arbre *creerArbre(Element e) {
 
     return noeud;
 }
+
+int minimum(int a, int b) {
+    if (a < b) {
+        return a;
+    }
+    else {
+        return b;
+    }
+}
+
+int maximum(int a, int b) {
+    if (a > b) {
+        return a;
+    }
+    else {
+        return b;
+    }
+}
