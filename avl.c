@@ -4,9 +4,7 @@
 
 pArbrecreerArbre(Element e) {
 
-    pArbre noeud;
-
-    noeud = malloc(sizeof(Arbre));
+    pArbre noeud = malloc(sizeof(Arbre));
 
     if (noeud == NULL) {
         printf("Erreur : allocation impossible.\n");
