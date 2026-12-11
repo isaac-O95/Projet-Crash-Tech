@@ -8,7 +8,7 @@
 
 pArbrecreerArbre(Element e) {
 
-    Arbre *noeud;
+    pArbre noeud;
 
     noeud = malloc(sizeof(Arbre));
 
