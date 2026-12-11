@@ -102,3 +102,10 @@ pArbre doubleRotationDroite(pArbre a) {
 
     return rotationDroite(a);
 }
+
+pArbre equilibrerAVL(pArbre a );
+    if (a==NULL){
+   return a;
+    }
+if (a->equilibre >= 2){
+   if ( a->fd-> equilibre >= 0){
