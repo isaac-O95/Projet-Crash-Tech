@@ -1,7 +1,6 @@
-#ifndef CRASH_DATA_H
-#define CRASH_DATA_H
+#ifndef AVL_H
+#define AVL_H
 
-// 1 ère structure : Liste chainee des victimes
 typedef struct Victime {
     int age;
     int genre;
@@ -10,26 +9,42 @@ typedef struct Victime {
     struct Victime *suivant;
 } Victime;
 
-// 2ème structure: Liste chainee des vehicules
+
 typedef struct Vehicule {
     int identifiant;
     int trajet;
-
     Victime *victimes;
     struct Vehicule *suivant;
 } Vehicule;
+
 
 typedef struct Element {
     long long cle;
     Vehicule *vehicules;
 } Element;
-// Structure de l'AVL
+
+
 typedef struct Arbre {
     Element elmt;
     struct Arbre *fg;
     struct Arbre *fd;
     int equilibre;
 } Arbre;
+
 typedef Arbre *pArbre;
+
+
+// Prototypes
+pArbre creerArbre(Element e);
+
+pArbre rotationGauche(pArbre a);
+pArbre rotationDroite(pArbre a);
+
+pArbre doubleRotationGauche(pArbre a);
+pArbre doubleRotationDroite(pArbre a);
+
+pArbre equilibrerAVL(pArbre a);
+
+pArbre insertionAVL(pArbre a, Element e, int *h);
 
 #endif
