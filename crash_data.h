@@ -30,5 +30,6 @@ typedef struct Arbre {
     struct Arbre *fd;
     int equilibre;
 } Arbre;
+typedef Arbre *pArbre;
 
 #endif
