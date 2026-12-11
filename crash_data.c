@@ -14,7 +14,7 @@ Vehicule *trouverOuAjouterVehicule(Vehicule **tete,
                                  int identifiant, int trajet) {
 
     Vehicule *courant = *tete;
-    Vehicule *nouveau;
+    Vehicule *
 
     while (courant != NULL) {
 
@@ -25,7 +25,7 @@ Vehicule *trouverOuAjouterVehicule(Vehicule **tete,
         courant = courant->suivant;
     }
 
-    nouveau = malloc(sizeof(Vehicule));
+ Vehicule *nouveau = malloc(sizeof(Vehicule));
 
     if (nouveau == NULL) {
         printf("Erreur : allocation impossible.\n");
@@ -40,4 +40,23 @@ Vehicule *trouverOuAjouterVehicule(Vehicule **tete,
     *tete = nouveau;
 
     return nouveau;
+}
+
+void ajouterVictime(Vehicule *vehicule, int age,
+                    int genre, int severite, int typeUsager) {
+
+    Victime *nouveau = malloc(sizeof(Victime));
+
+    if (nouveau == NULL) {
+        printf("Erreur : allocation impossible.\n");
+        exit(1);
+    }
+
+    nouveau->age = age;
+    nouveau->genre = genre;
+    nouveau->severite = severite;
+    nouveau->typeUsager = typeUsager;
+
+    nouveau->suivant = vehicule->victimes;
+    vehicule->victimes = nouveau;
 }
