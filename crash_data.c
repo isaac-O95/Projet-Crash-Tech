@@ -80,3 +80,25 @@ pArbre rotationGauche(pArbre a) {
 
     return pivot;
 }
+
+pArbre doubleRotationGauche(pArbre a) {
+
+    if (a == NULL || a->fd == NULL) {
+        return a;
+    }
+
+    a->fd = rotationDroite(a->fd);
+
+    return rotationGauche(a);
+}
+
+pArbre doubleRotationDroite(pArbre a) {
+
+    if (a == NULL || a->fg == NULL) {
+        return a;
+    }
+
+    a->fg = rotationGauche(a->fg);
+
+    return rotationDroite(a);
+}
