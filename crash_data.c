@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include "crash_data.h"
 
-Arbre *creerArbre(Element e) {
+pArbre creerArbre(Element e) {
 
     Arbre *noeud;
 
