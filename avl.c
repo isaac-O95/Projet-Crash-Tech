@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "avl.h"
 
-pArbrecreerArbre(Element e) {
+pArbre creerArbre(Element e) {
 
     pArbre noeud = malloc(sizeof(Arbre));
 
