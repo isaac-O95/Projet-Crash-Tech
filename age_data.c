@@ -253,125 +253,151 @@ void afficherParType(MaillonAge *tete, int filtreGenre) {
     }
 }
 
+// Affiche la pyramide des ages par genre
 void afficherParGenre(MaillonAge *tete, int filtreType) {
+
     MaillonAge *courant;
+
     int total = 0;
     int nbNonReleve = 0;
-    double pourcentageHommes, pourcentageFemmes, pourcentageMax = 0;
-    int barreHommes, barreFemmes;
 
+    double pourcentageHommes;
+    double pourcentageFemmes;
+
+    int barreHommes;
+    int barreFemmes;
+
+    // Calcul du nombre total de victimes selon le filtre
     courant = tete;
+
     while (courant != NULL) {
+
         total = total + compterVictimes(courant, filtreType, TOUS);
-        nbNonReleve = nbNonReleve + compterVictimes(courant, filtreType, 0);
+
+        nbNonReleve = nbNonReleve
+                    + compterVictimes(courant, filtreType, 0);
+
         courant = courant->suivant;
     }
 
+    // Evite une division par zero
     if (total == 0) {
-        printf("\nAucune victime pour ce filtre.\n");
+        printf("Aucune victime pour ce filtre.\n");
         return;
     }
 
-    courant = tete;
-    while (courant != NULL) {
-        pourcentageHommes = 100.0 * compterVictimes(courant, filtreType, 1) / total;
-        pourcentageFemmes = 100.0 * compterVictimes(courant, filtreType, 2) / total;
-        if (pourcentageHommes > pourcentageMax) {
-            pourcentageMax = pourcentageHommes;
-        }
-        if (pourcentageFemmes > pourcentageMax) {
-            pourcentageMax = pourcentageFemmes;
-        }
-        courant = courant->suivant;
+    printf("\n===== PYRAMIDE DES AGES PAR GENRE =====\n");
+
+    // Affichage du filtre selectionne
+    if (filtreType == 1) {
+        printf("Filtre : Conducteurs\n");
+    }
+    else if (filtreType == 2) {
+        printf("Filtre : Passagers\n");
+    }
+    else if (filtreType == 3) {
+        printf("Filtre : Pietons\n");
+    }
+    else {
+        printf("Filtre : Tous les usagers\n");
     }
 
-    printf("\n===== PYRAMIDE DES AGES PAR GENRE");
-    if (filtreType != TOUS) {
-        printf(" (%s)", nomsTypes[filtreType]);
-    }
-    printf(" =====\n\n");
+    printf("\n");
 
     afficherEspaces(LARGEUR_BARRE + 3);
     printf("Hommes | Age | Femmes\n");
 
+    // Parcours de la liste des ages
     courant = tete;
+
     while (courant != NULL) {
-        if (compterVictimes(courant, filtreType, TOUS) == 0) {
-            courant = courant->suivant;
-            continue;
+
+        if (compterVictimes(courant, filtreType, TOUS) > 0) {
+
+            // Calcul des pourcentages
+            pourcentageHommes = 100.0 *
+                compterVictimes(courant, filtreType, 1) / total;
+
+            pourcentageFemmes = 100.0 *
+                compterVictimes(courant, filtreType, 2) / total;
+
+            // Calcul de la longueur des barres
+            barreHommes = (int)(pourcentageHommes * LARGEUR_BARRE / 100.0);
+
+            barreFemmes = (int)(pourcentageFemmes * LARGEUR_BARRE / 100.0);
+
+            // Affichage des hommes a gauche
+            printf("%6.2f %% ", pourcentageHommes);
+
+            afficherEspaces(LARGEUR_BARRE - barreHommes);
+
+            afficherBarre(barreHommes);
+
+            // Affichage de l'age au centre
+            printf(" | %3d | ", courant->age);
+
+            // Affichage des femmes a droite
+            afficherBarre(barreFemmes);
+
+            printf(" %6.2f %%\n", pourcentageFemmes);
         }
-
-        pourcentageHommes = 100.0 * compterVictimes(courant, filtreType, 1) / total;
-        pourcentageFemmes = 100.0 * compterVictimes(courant, filtreType, 2) / total;
-       
-        if (pourcentageMax == 0) {
-
-    barreHommes = 0;
-    barreFemmes = 0;
-}
-else {
-
-    barreHommes = (int)(pourcentageHommes * LARGEUR_BARRE / pourcentageMax);
-
-    barreFemmes = (int)(pourcentageFemmes * LARGEUR_BARRE / pourcentageMax);
-}
-
-        printf("%6.2f %% ", pourcentageHommes);
-        afficherEspaces(LARGEUR_BARRE - barreHommes);
-        afficherBarre(barreHommes);
-
-        printf(" | %3d | ", courant->age);
-
-        afficherBarre(barreFemmes);
-        afficherEspaces(LARGEUR_BARRE - barreFemmes);
-        printf(" %6.2f %%\n", pourcentageFemmes);
 
         courant = courant->suivant;
     }
 
     printf("\nTotal : %d victimes\n", total);
+
     if (nbNonReleve > 0) {
-        printf("Genre non releve : %d victimes (compte dans le total)\n", nbNonReleve);
+        printf("Genre non renseigne : %d victimes\n", nbNonReleve);
     }
 }
-
+// Lit et verifie le choix de l'utilisateur
 int lireChoix(int min, int max) {
-    int choix, lecture, c;
 
-    lecture = scanf("%d", &choix);
-    while (lecture != 1 || choix < min || choix > max) {
-        if (lecture == EOF) {
-            printf("\nErreur : fin de la saisie.\n");
+    int choix;
+
+    // Verification de la saisie
+    if (scanf("%d", &choix) != 1) {
+        printf("Erreur : vous devez saisir un entier.\n");
+        exit(1);
+    }
+
+    // Verification des limites du choix
+    while (choix < min || choix > max) {
+
+        printf("Choix invalide.\n");
+        printf("Veuillez saisir un nombre entre %d et %d : ", min, max);
+
+        if (scanf("%d", &choix) != 1) {
+            printf("Erreur : vous devez saisir un entier.\n");
             exit(1);
         }
-
-        c = getchar();
-        while (c != '\n' && c != EOF) {
-            c = getchar();
-        }
-        printf("Choix invalide, recommencez (entre %d et %d) : ", min, max);
-        lecture = scanf("%d", &choix);
     }
 
     return choix;
 }
 
-void afficherParFiltres(MaillonAge *tete, int type, int genre) {
+// Affiche la repartition des ages selon deux filtres
+void afficherParFiltres(MaillonAge *tete, int filtreType, int filtreGenre) {
 
     MaillonAge *courant;
+
     int total = 0;
     int nombre;
+    int longueur;
     double pourcentage;
 
+    // Calcul du nombre total de victimes correspondant aux filtres
     courant = tete;
 
     while (courant != NULL) {
 
-        total = total + compterVictimes(courant, type, genre);
+        total = total + compterVictimes(courant, filtreType, filtreGenre);
 
         courant = courant->suivant;
     }
 
+    // Evite une division par zero
     if (total == 0) {
         printf("Aucune victime pour ces filtres.\n");
         return;
@@ -379,20 +405,25 @@ void afficherParFiltres(MaillonAge *tete, int type, int genre) {
 
     printf("\n===== PYRAMIDE DES AGES FILTREE =====\n");
 
+    printf("\nAge | Nombre | Pourcentage\n");
+
+    // Parcours de la liste pour afficher les resultats
     courant = tete;
 
     while (courant != NULL) {
 
-        nombre = compterVictimes(courant, type, genre);
+        nombre = compterVictimes(courant, filtreType, filtreGenre);
 
         if (nombre > 0) {
 
             pourcentage = 100.0 * nombre / total;
 
-            printf("%3d ans | %6.2f %% | ",
-                   courant->age, pourcentage);
+            longueur = (int)(pourcentage * LARGEUR_BARRE / 100.0);
 
-            afficherBarre((int)(pourcentage));
+            printf("%3d | %6d | %6.2f %% ",
+                   courant->age, nombre, pourcentage);
+
+            afficherBarre(longueur);
 
             printf("\n");
         }
@@ -402,42 +433,91 @@ void afficherParFiltres(MaillonAge *tete, int type, int genre) {
 
     printf("\nTotal : %d victimes\n", total);
 }
+// Menu principal du mode AGE_DATA
 void menuAge(MaillonAge *tete) {
+
     int choix = -1;
-    int filtre;
+    int filtreGenre;
+    int filtreType;
 
     while (choix != 0) {
-        printf("\n===== AGE DATA =====\n");
+
+        printf("\n===== AGE_DATA =====\n");
         printf("1. Pyramide des ages par type d'usager\n");
         printf("2. Pyramide des ages par genre\n");
+        printf("3. Pyramide avec deux filtres\n");
         printf("0. Quitter\n");
         printf("Votre choix : ");
-        choix = lireChoix(0, 2);
 
-        if (choix == MODE_AFFICHAGE_TYPE_USAGER) {
-            printf("\nAfficher seulement un genre ?\n");
+        choix = lireChoix(0, 3);
+
+        // Affichage par type d'usager
+        if (choix == 1) {
+
+            printf("\nChoisir un genre :\n");
             printf("0. Tous\n");
             printf("1. Hommes\n");
             printf("2. Femmes\n");
             printf("Votre choix : ");
-            filtre = lireChoix(0, 2);
-            if (filtre == 0) {
-                filtre = TOUS;
+
+            filtreGenre = lireChoix(0, 2);
+
+            if (filtreGenre == 0) {
+                filtreGenre = TOUS;
             }
-            afficherParType(tete, filtre);
+
+            afficherParType(tete, filtreGenre);
         }
-        else if (choix == MODE_AFFICHAGE_GENRE) {
-            printf("\nAfficher seulement un type d'usager ?\n");
+
+        // Affichage par genre
+        else if (choix == 2) {
+
+            printf("\nChoisir un type d'usager :\n");
             printf("0. Tous\n");
             printf("1. Conducteurs\n");
             printf("2. Passagers\n");
             printf("3. Pietons\n");
             printf("Votre choix : ");
-            filtre = lireChoix(0, 3);
-            if (filtre == 0) {
-                filtre = TOUS;
+
+            filtreType = lireChoix(0, 3);
+
+            if (filtreType == 0) {
+                filtreType = TOUS;
             }
-            afficherParGenre(tete, filtre);
+
+            afficherParGenre(tete, filtreType);
+        }
+
+        // Affichage avec les deux filtres
+        else if (choix == 3) {
+
+            printf("\nChoisir un type d'usager :\n");
+            printf("0. Tous\n");
+            printf("1. Conducteurs\n");
+            printf("2. Passagers\n");
+            printf("3. Pietons\n");
+            printf("Votre choix : ");
+
+            filtreType = lireChoix(0, 3);
+
+            printf("\nChoisir un genre :\n");
+            printf("0. Tous\n");
+            printf("1. Hommes\n");
+            printf("2. Femmes\n");
+            printf("Votre choix : ");
+
+            filtreGenre = lireChoix(0, 2);
+
+            // Conversion des choix en valeurs de filtres
+            if (filtreType == 0) {
+                filtreType = TOUS;
+            }
+
+            if (filtreGenre == 0) {
+                filtreGenre = TOUS;
+            }
+
+            afficherParFiltres(tete, filtreType, filtreGenre);
         }
     }
 
@@ -448,7 +528,9 @@ void libererListeAge(MaillonAge *tete) {
     MaillonAge *suivant;
 
     while (tete != NULL) {
+        // Sauvegarde de l'adresse du prochain maillon
         suivant = tete->suivant;
+        // Liberation du maillon actuel
         free(tete);
         tete = suivant;
     }
@@ -460,9 +542,14 @@ void modeAgeData(char *nomFichier) {
 
     printf("Lecture du fichier en cours...\n");
     tete = lireFichierAge(nomFichier, &nbIgnorees);
-
+// Affichage du nombre de victimes ignorees
     if (nbIgnorees > 0) {
         printf("%d victimes ignorees (annee de naissance absente ou incoherente).\n", nbIgnorees);
+    }
+ // Verification si la liste est vide
+    if (tete == NULL) {
+        printf("Aucun age valide dans le fichier.\n");
+        return;
     }
 
     menuAge(tete);
