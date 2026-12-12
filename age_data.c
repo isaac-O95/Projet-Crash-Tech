@@ -104,15 +104,43 @@ MaillonAge *lireFichierAge(char *nomFichier, int *nbIgnorees) {
 }
 
 int compterVictimes(MaillonAge *maillon, int type, int genre) {
-    int total = 0;
-    int t, g;
 
-    for (t = 0; t < NB_TYPES; t++) {
-        for (g = 0; g < NB_GENRES; g++) {
-            if ((type == TOUS || type == t) && (genre == TOUS || genre == g)) {
-                total = total + maillon->nb_victimes[t][g];
+    int total = 0;
+    int i, j;
+
+    // Aucun filtre
+    if (type == TOUS && genre == TOUS) {
+
+        for (i = 0; i < NB_TYPES; i++) {
+            for (j = 0; j < NB_GENRES; j++) {
+
+                total = total + maillon->nb_victimes[i][j];
             }
         }
+    }
+
+    // Filtre uniquement par genre
+    else if (type == TOUS) {
+
+        for (i = 0; i < NB_TYPES; i++) {
+
+            total = total + maillon->nb_victimes[i][genre];
+        }
+    }
+
+    // Filtre uniquement par type
+    else if (genre == TOUS) {
+
+        for (j = 0; j < NB_GENRES; j++) {
+
+            total = total + maillon->nb_victimes[type][j];
+        }
+    }
+
+    // Filtre par type et par genre
+    else {
+
+        total = maillon->nb_victimes[type][genre];
     }
 
     return total;
