@@ -47,4 +47,5 @@ pArbre equilibrerAVL(pArbre a);
 
 pArbre insertionAVL(pArbre a, Element e, int *h);
 
+pArbre rechercherAccident(pArbre a, long long cle);
 #endif
