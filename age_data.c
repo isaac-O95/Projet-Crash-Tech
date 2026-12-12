@@ -170,6 +170,7 @@ void afficherParType(MaillonAge *tete, int filtreGenre) {
     MaillonAge *courant;
 
     int total = 0;
+    int maximum = 0;
     int nbNonRenseigne = 0;
     int nombre;
 
@@ -185,7 +186,13 @@ void afficherParType(MaillonAge *tete, int filtreGenre) {
 
     while (courant != NULL) {
 
-        total = total + compterVictimes(courant, TOUS, filtreGenre);
+        nombre = compterVictimes(courant, TOUS, filtreGenre);
+        total = total + nombre;
+
+        // Recherche du nombre maximal pour un age
+        if (nombre > maximum) {
+            maximum = nombre;
+        }
 
         nbNonRenseigne = nbNonRenseigne
                        + compterVictimes(courant, 0, filtreGenre);
@@ -235,7 +242,7 @@ void afficherParType(MaillonAge *tete, int filtreGenre) {
                    pietons, pourcentageTotal);
 
             // Calcul de la longueur de la barre
-            longueur = (int)(pourcentageTotal * LARGEUR_BARRE / 100.0);
+            longueur = (int)(1.0 * nombre * LARGEUR_BARRE / maximum);
 
             afficherBarre(longueur);
 
@@ -259,6 +266,8 @@ void afficherParGenre(MaillonAge *tete, int filtreType) {
     MaillonAge *courant;
 
     int total = 0;
+    int maximum = 0;
+    int hommes, femmes;
     int nbNonReleve = 0;
 
     double pourcentageHommes;
@@ -273,6 +282,17 @@ void afficherParGenre(MaillonAge *tete, int filtreType) {
     while (courant != NULL) {
 
         total = total + compterVictimes(courant, filtreType, TOUS);
+
+        // Maximum commun aux deux cotes de la pyramide
+        hommes = compterVictimes(courant, filtreType, 1);
+        femmes = compterVictimes(courant, filtreType, 2);
+
+        if (hommes > maximum) {
+            maximum = hommes;
+        }
+        if (femmes > maximum) {
+            maximum = femmes;
+        }
 
         nbNonReleve = nbNonReleve
                     + compterVictimes(courant, filtreType, 0);
@@ -321,10 +341,14 @@ void afficherParGenre(MaillonAge *tete, int filtreType) {
             pourcentageFemmes = 100.0 *
                 compterVictimes(courant, filtreType, 2) / total;
 
-            // Calcul de la longueur des barres
-            barreHommes = (int)(pourcentageHommes * LARGEUR_BARRE / 100.0);
+            // Calcul des barres avec une echelle commune
+            barreHommes = 0;
+            barreFemmes = 0;
 
-            barreFemmes = (int)(pourcentageFemmes * LARGEUR_BARRE / 100.0);
+            if (maximum > 0) {
+                barreHommes = (int)(1.0 * compterVictimes(courant, filtreType, 1) * LARGEUR_BARRE / maximum);
+                barreFemmes = (int)(1.0 * compterVictimes(courant, filtreType, 2) * LARGEUR_BARRE / maximum);
+            }
 
             // Affichage des hommes a gauche
             printf("%6.2f %% ", pourcentageHommes);
@@ -383,6 +407,7 @@ void afficherParFiltres(MaillonAge *tete, int filtreType, int filtreGenre) {
     MaillonAge *courant;
 
     int total = 0;
+    int maximum = 0;
     int nombre;
     int longueur;
     double pourcentage;
@@ -392,7 +417,13 @@ void afficherParFiltres(MaillonAge *tete, int filtreType, int filtreGenre) {
 
     while (courant != NULL) {
 
-        total = total + compterVictimes(courant, filtreType, filtreGenre);
+        nombre = compterVictimes(courant, filtreType, filtreGenre);
+        total = total + nombre;
+
+        // Recherche du nombre maximal pour un age
+        if (nombre > maximum) {
+            maximum = nombre;
+        }
 
         courant = courant->suivant;
     }
@@ -418,7 +449,7 @@ void afficherParFiltres(MaillonAge *tete, int filtreType, int filtreGenre) {
 
             pourcentage = 100.0 * nombre / total;
 
-            longueur = (int)(pourcentage * LARGEUR_BARRE / 100.0);
+            longueur = (int)(1.0 * nombre * LARGEUR_BARRE / maximum);
 
             printf("%3d | %6d | %6.2f %% ",
                    courant->age, nombre, pourcentage);
