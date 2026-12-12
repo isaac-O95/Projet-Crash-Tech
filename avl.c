@@ -167,3 +167,21 @@ pArbre insertionAVL(pArbre a, Element e, int *h) {
     return a;
 }
 
+pArbre rechercherAccident(pArbre a, long long cle) {
+
+    if (a == NULL) {
+        return NULL;
+    }
+
+    if (cle == a->elmt.cle) {
+        return a;
+    }
+
+    else if (cle < a->elmt.cle) {
+        return rechercherAccident(a->fg, cle);
+    }
+
+    else {
+        return rechercherAccident(a->fd, cle);
+    }
+}
