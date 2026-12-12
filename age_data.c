@@ -303,6 +303,52 @@ int lireChoix(int min, int max) {
     return choix;
 }
 
+void afficherParFiltres(MaillonAge *tete, int type, int genre) {
+
+    MaillonAge *courant;
+    int total = 0;
+    int nombre;
+    double pourcentage;
+
+    courant = tete;
+
+    while (courant != NULL) {
+
+        total = total + compterVictimes(courant, type, genre);
+
+        courant = courant->suivant;
+    }
+
+    if (total == 0) {
+        printf("Aucune victime pour ces filtres.\n");
+        return;
+    }
+
+    printf("\n===== PYRAMIDE DES AGES FILTREE =====\n");
+
+    courant = tete;
+
+    while (courant != NULL) {
+
+        nombre = compterVictimes(courant, type, genre);
+
+        if (nombre > 0) {
+
+            pourcentage = 100.0 * nombre / total;
+
+            printf("%3d ans | %6.2f %% | ",
+                   courant->age, pourcentage);
+
+            afficherBarre((int)(pourcentage));
+
+            printf("\n");
+        }
+
+        courant = courant->suivant;
+    }
+
+    printf("\nTotal : %d victimes\n", total);
+}
 void menuAge(MaillonAge *tete) {
     int choix = -1;
     int filtre;
