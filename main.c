@@ -3,6 +3,7 @@
 #include <string.h>
 #include "year_data.h"
 #include "age_data.h"
+#include "crash_data.h"
 
 int main(int argc, char *argv[]) {
     if (argc != 3) {
@@ -22,6 +23,9 @@ int main(int argc, char *argv[]) {
     }
     else if (strcmp(argv[1], "AGE_DATA") == 0) {
         modeAgeData(argv[2]);
+    }
+    else if (strcmp(argv[1], "CRASH_DATA") == 0) {
+    modeCrashData(argv[2]);
     }
     else {
         printf("Erreur : mode inconnu.\n");
