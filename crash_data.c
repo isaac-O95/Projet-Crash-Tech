@@ -2,19 +2,20 @@
 #include <stdlib.h>
 #include "crash_data.h"
 
+// Construit une cle unique a partir de l'annee et de l'identifiant
 long long calculerCle(int annee, int identifiant) {
 
     long long cle;
-
+ // Reserve 8 chiffres pour l'identifiant de l'accident
     cle = annee * 100000000LL + identifiant;
 
     return cle;
 }
+// Recherche un vehicule dans la liste ou le cree s'il n'existe pas
 Vehicule *trouverOuAjouterVehicule(Vehicule **tete,
                                  int identifiant, int trajet) {
-
     Vehicule *courant = *tete;
-    
+      // Parcours de la liste pour eviter les doublons
     while (courant != NULL) {
 
         if (courant->identifiant == identifiant) {
@@ -23,7 +24,7 @@ Vehicule *trouverOuAjouterVehicule(Vehicule **tete,
 
         courant = courant->suivant;
     }
-
+// Allocation d'un nouveau vehicule
  Vehicule *nouveau = malloc(sizeof(Vehicule));
 
     if (nouveau == NULL) {
@@ -33,14 +34,16 @@ Vehicule *trouverOuAjouterVehicule(Vehicule **tete,
 
     nouveau->identifiant = identifiant;
     nouveau->trajet = trajet;
+      // La liste des victimes est initialement vide
     nouveau->victimes = NULL;
-
+  // Insertion du nouveau vehicule en tete de liste
     nouveau->suivant = *tete;
     *tete = nouveau;
 
     return nouveau;
 }
 
+// Ajoute une victime dans la liste chainee d'un vehicule
 void ajouterVictime(Vehicule *vehicule, int age,
                     int genre, int severite, int typeUsager) {
 
@@ -51,6 +54,7 @@ void ajouterVictime(Vehicule *vehicule, int age,
         exit(1);
     }
 
+    // Initialisation des informations de la victime
     nouveau->age = age;
     nouveau->genre = genre;
     nouveau->severite = severite;
@@ -60,11 +64,13 @@ void ajouterVictime(Vehicule *vehicule, int age,
     vehicule->victimes = nouveau;
 }
 
+// Lit le fichier CSV et construit l'AVL des accidents
 pArbre lireFichierCrash(char *nomFichier) {
 
     FILE *fichier;
     char entete[256];
 
+    // Initialisation de l'AVL vide
     pArbre a = NULL;
     pArbre accident;
     Vehicule *vehicule;
@@ -74,6 +80,7 @@ pArbre lireFichierCrash(char *nomFichier) {
     int usager, severite, genre, naissance, trajet;
     int lecture, age, h;
 
+     // Ouverture du fichier en mode lecture
     fichier = fopen(nomFichier, "r");
 
     if (fichier == NULL) {
@@ -81,17 +88,18 @@ pArbre lireFichierCrash(char *nomFichier) {
         exit(1);
     }
 
+  // Lecture de la premiere ligne contenant les noms des colonnes
     if (fgets(entete, 256, fichier) == NULL) {
         printf("Erreur : fichier vide.\n");
         exit(1);
     }
-
+ // Lecture des neuf colonnes pour chaque victime
     while ((lecture = fscanf(fichier,
             "%d;%d;%d;%d;%d;%d;%d;%d;%d",
             &annee, &identifiant, &idVehicule,
             &place, &usager, &severite,
             &genre, &naissance, &trajet)) != EOF) {
-
+ // Verification de la validite des donnees
         if (lecture != 9 || annee < 2005 ||
             annee > 2024 || identifiant < 0 ||
             identifiant > 99999999) {
@@ -99,18 +107,20 @@ pArbre lireFichierCrash(char *nomFichier) {
             printf("Erreur : donnees invalides.\n");
             exit(1);
         }
-
+  // Calcul de l'age au moment de l'accident
         age = annee - naissance;
 
         if (age < 0 || age > 120) {
             age = -1;
         }
 
+         // Preparation d'un nouvel element de l'AVL
         e.cle = calculerCle(annee, identifiant);
         e.vehicules = NULL;
 
+         // Recherche de l'accident pour eviter les doublons
         accident = rechercherAccident(a, e.cle);
-
+       // Insertion dans l'AVL si l'accident n'existe pas
         if (accident == NULL) {
             h = 0;
 
@@ -129,7 +139,7 @@ pArbre lireFichierCrash(char *nomFichier) {
     }
 
     fclose(fichier);
-
+ // Retourne la racine de l'AVL
     return a;
 }
 void afficherAccident(pArbre accident) {
