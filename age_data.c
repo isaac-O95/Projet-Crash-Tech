@@ -146,8 +146,11 @@ int compterVictimes(MaillonAge *maillon, int type, int genre) {
     return total;
 }
 
+// Affiche une barre de caracteres pour la pyramide des ages
 void afficherBarre(int longueur) {
+
     int i;
+
     for (i = 0; i < longueur; i++) {
         printf("#");
     }
