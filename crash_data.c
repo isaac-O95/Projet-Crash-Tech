@@ -14,8 +14,7 @@ Vehicule *trouverOuAjouterVehicule(Vehicule **tete,
                                  int identifiant, int trajet) {
 
     Vehicule *courant = *tete;
-    Vehicule *
-
+    
     while (courant != NULL) {
 
         if (courant->identifiant == identifiant) {
