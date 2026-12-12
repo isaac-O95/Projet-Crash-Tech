@@ -40,5 +40,3 @@ Pour supprimer les fichiers générés lors de la compilation :
 - MECHERFI Nueman
 - OUFFA Isaac
 
-
-- NOM Prénom
