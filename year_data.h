@@ -26,3 +26,5 @@ void compterAccident(YearStats *stats, char accidentsVus[],
 void lireFichier(YearStats tab[], char *nomFichier);
 
 void afficherMenu(YearStats tab[]);
+
+#endif
