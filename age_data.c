@@ -250,8 +250,18 @@ void afficherParGenre(MaillonAge *tete, int filtreType) {
 
         pourcentageHommes = 100.0 * compterVictimes(courant, filtreType, 1) / total;
         pourcentageFemmes = 100.0 * compterVictimes(courant, filtreType, 2) / total;
-        barreHommes = (int)(pourcentageHommes * LARGEUR_BARRE / pourcentageMax);
-        barreFemmes = (int)(pourcentageFemmes * LARGEUR_BARRE / pourcentageMax);
+       
+        if (pourcentageMax == 0) {
+
+    barreHommes = 0;
+    barreFemmes = 0;
+}
+else {
+
+    barreHommes = (int)(pourcentageHommes * LARGEUR_BARRE / pourcentageMax);
+
+    barreFemmes = (int)(pourcentageFemmes * LARGEUR_BARRE / pourcentageMax);
+}
 
         printf("%6.2f %% ", pourcentageHommes);
         afficherEspaces(LARGEUR_BARRE - barreHommes);
