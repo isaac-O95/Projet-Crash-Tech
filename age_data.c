@@ -156,6 +156,7 @@ void afficherBarre(int longueur) {
     }
 }
 
+// Affiche des espaces pour aligner les barres de la pyramide
 void afficherEspaces(int nombre) {
     int i;
     for (i = 0; i < nombre; i++) {
@@ -163,71 +164,92 @@ void afficherEspaces(int nombre) {
     }
 }
 
+// Affiche les statistiques par age et par type d'usager
 void afficherParType(MaillonAge *tete, int filtreGenre) {
+
     MaillonAge *courant;
+
     int total = 0;
     int nbNonRenseigne = 0;
-    double pourcentage, pourcentageMax = 0;
-    int t;
+    int nombre;
 
+    double conducteurs;
+    double passagers;
+    double pietons;
+    double pourcentageTotal;
+
+    int longueur;
+
+    // Calcul du nombre total de victimes selon le filtre
     courant = tete;
+
     while (courant != NULL) {
+
         total = total + compterVictimes(courant, TOUS, filtreGenre);
-        nbNonRenseigne = nbNonRenseigne + compterVictimes(courant, 0, filtreGenre);
+
+        nbNonRenseigne = nbNonRenseigne
+                       + compterVictimes(courant, 0, filtreGenre);
+
         courant = courant->suivant;
     }
 
+    // Verification pour eviter une division par zero
     if (total == 0) {
-        printf("\nAucune victime pour ce filtre.\n");
+        printf("Aucune victime pour ce filtre.\n");
         return;
     }
 
-    courant = tete;
-    while (courant != NULL) {
-        pourcentage = 100.0 * compterVictimes(courant, TOUS, filtreGenre) / total;
-        if (pourcentage > pourcentageMax) {
-            pourcentageMax = pourcentage;
-        }
-        courant = courant->suivant;
+    printf("\n===== PYRAMIDE DES AGES PAR TYPE =====\n");
+
+    if (filtreGenre == 1) {
+        printf("Filtre : Hommes\n");
+    }
+    else if (filtreGenre == 2) {
+        printf("Filtre : Femmes\n");
+    }
+    else {
+        printf("Filtre : Tous les genres\n");
     }
 
-    printf("\n===== PYRAMIDE DES AGES PAR TYPE D'USAGER");
-    if (filtreGenre != TOUS) {
-        printf(" (%s)", nomsGenres[filtreGenre]);
-    }
-    printf(" =====\n\n");
-    printf(" Age | Conducteurs | Passagers | Pietons |  Total\n");
+    printf("\nAge | Conducteurs | Passagers | Pietons | Total\n");
 
+    // Parcours des ages pour calculer les pourcentages
     courant = tete;
+
     while (courant != NULL) {
-        if (compterVictimes(courant, TOUS, filtreGenre) == 0) {
-            courant = courant->suivant;
-            continue;
+
+        nombre = compterVictimes(courant, TOUS, filtreGenre);
+
+        if (nombre > 0) {
+
+            conducteurs = 100.0 * compterVictimes(courant, 1, filtreGenre) / total;
+
+            passagers = 100.0 * compterVictimes(courant, 2, filtreGenre) / total;
+
+            pietons = 100.0 * compterVictimes(courant, 3, filtreGenre) / total;
+
+            pourcentageTotal = 100.0 * nombre / total;
+
+            printf("%3d | %9.2f %% | %7.2f %% | %5.2f %% | %5.2f %% ",
+                   courant->age, conducteurs, passagers,
+                   pietons, pourcentageTotal);
+
+            // Calcul de la longueur de la barre
+            longueur = (int)(pourcentageTotal * LARGEUR_BARRE / 100.0);
+
+            afficherBarre(longueur);
+
+            printf("\n");
         }
 
-        printf(" %3d |", courant->age);
-        for (t = 1; t < NB_TYPES; t++) {
-            pourcentage = 100.0 * compterVictimes(courant, t, filtreGenre) / total;
-            if (t == 1) {
-                printf("    %6.2f %% |", pourcentage);
-            }
-            else if (t == 2) {
-                printf("  %6.2f %% |", pourcentage);
-            }
-            else {
-                printf("%6.2f %% |", pourcentage);
-            }
-        }
-        pourcentage = 100.0 * compterVictimes(courant, TOUS, filtreGenre) / total;
-        printf(" %6.2f %% ", pourcentage);
-        afficherBarre((int)(pourcentage * LARGEUR_BARRE / pourcentageMax));
-        printf("\n");
         courant = courant->suivant;
     }
 
     printf("\nTotal : %d victimes\n", total);
+
     if (nbNonRenseigne > 0) {
-        printf("Type d'usager non renseigne : %d victimes (compte dans le total)\n", nbNonRenseigne);
+        printf("Type d'usager non renseigne : %d victimes\n",
+               nbNonRenseigne);
     }
 }
 
