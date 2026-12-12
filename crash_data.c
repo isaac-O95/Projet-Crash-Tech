@@ -295,3 +295,62 @@ if (scanf("%d", &choix) != 1) {
         }
     }
 }
+
+void libererVictimes(Victime *tete) {
+
+    Victime *temp;
+
+    while (tete != NULL) {
+
+        temp = tete;
+
+        tete = tete->suivant;
+
+        free(temp);
+    }
+}
+
+void libererVehicules(Vehicule *tete) {
+
+    Vehicule *temp;
+
+    while (tete != NULL) {
+
+        temp = tete;
+
+        tete = tete->suivant;
+
+        libererVictimes(temp->victimes);
+
+        free(temp);
+    }
+}
+
+void libererAVL(pArbre a) {
+
+    if (a != NULL) {
+
+        libererAVL(a->fg);
+
+        libererAVL(a->fd);
+
+        libererVehicules(a->elmt.vehicules);
+
+        free(a);
+    }
+}
+void modeCrashData(char *nomFichier) {
+
+    pArbre a;
+
+    a = lireFichierCrash(nomFichier);
+
+    if (a == NULL) {
+        printf("Aucun accident dans le fichier.\n");
+        return;
+    }
+
+    menuCrash(a);
+
+    libererAVL(a);
+}
